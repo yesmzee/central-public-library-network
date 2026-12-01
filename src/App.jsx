@@ -10,21 +10,8 @@ import SshGuideSection from './components/SshGuideSection';
 import TopologyAndVlanSection from './components/TopologyAndVlanSection';
 import VerificationSection from './components/VerificationSection';
 
-const THEME_STORAGE_KEY = 'cpln-theme';
-
-function getInitialTheme() {
-  if (typeof window === 'undefined') return 'light';
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  } catch {
-    return 'light';
-  }
-}
-
 export default function App() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState('light');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -32,11 +19,6 @@ export default function App() {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage errors
     }
   }, [theme]);
 

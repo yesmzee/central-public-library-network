@@ -1,0 +1,1518 @@
+export const ASSIGNMENT_META = {
+  title: 'Central Public Library Network',
+  subtitle:
+    'A cleanly segmented multi-department university network built and tested in Cisco Packet Tracer.',
+  submittedTo: 'Sir Asif Hussain',
+  submittedBy: 'Zeeshan Ali',
+  program: 'Computer Networks',
+  regNo: '2025-KIU-3074',
+  software: 'Cisco Packet Tracer',
+};
+
+export const KEY_METRICS = [
+  { id: 'all', label: '24 Total Devices', value: '24', sub: 'Complete Lab', target: '#topology-vlans' },
+  { id: 'routers', label: '2 Routers', value: '2', sub: 'Cisco 2911', target: '#routing-server' },
+  { id: 'switches', label: '5 Switches', value: '5', sub: 'Cisco 2960', target: '#topology-vlans' },
+  { id: 'pcs', label: '16 PCs', value: '16', sub: '4 per Dept', target: '#device-inventory' },
+  { id: 'server', label: '1 Server', value: '1', sub: 'Web + DNS', target: '#routing-server' },
+  { id: 'vlans', label: '5 VLANs', value: '5', sub: 'Isolated Lanes', target: '#topology-vlans' },
+];
+
+export const DESIGN_FEATURES = [
+  {
+    id: 'clean-layout',
+    title: 'Clear 3-Part Structure',
+    description:
+      'Two main routers sit at the top, one main core switch connects the building together, and four room switches serve each library area.',
+    tag: 'Organized Layout',
+  },
+  {
+    id: 'separate-departments',
+    title: 'Separate Department Lanes',
+    description:
+      'Each library section gets its own private VLAN lane so public visitors, library staff, IT, and administration traffic stay neatly separated.',
+    tag: '5 VLANs',
+  },
+  {
+    id: 'inter-vlan-routing',
+    title: 'Cross-Department Sharing',
+    description:
+      'Routers let different departments reach the library server and communicate safely whenever they need to cross from one VLAN to another.',
+    tag: 'Router Gateways',
+  },
+  {
+    id: 'static-routing',
+    title: 'Direct Router-to-Router Path',
+    description:
+      'Both routers are linked directly to each other with simple manual routes so traffic travels quickly from one side of the library to the other.',
+    tag: 'Static Routes',
+  },
+  {
+    id: 'centralized-server',
+    title: 'One Central Library Server',
+    description:
+      'A single server hosts the library website and translates easy names like library.local into the right IP address for everyone.',
+    tag: 'Web + DNS',
+  },
+  {
+    id: 'switch-management',
+    title: 'Dedicated Admin Control',
+    description:
+      'All five switches have their own private management address in VLAN 99 so network admins can configure and check them remotely.',
+    tag: 'VLAN 99',
+  },
+  {
+    id: 'fixed-ip',
+    title: 'Fixed IP Addresses',
+    description:
+      'Every computer, switch, server, and router uses a fixed, planned IPv4 address so devices are always easy to recognize and test.',
+    tag: 'Planned IPs',
+  },
+  {
+    id: 'room-to-grow',
+    title: 'Easy to Expand Later',
+    description:
+      'Each department subnet supports over 250 devices, making it simple to add new library desks, computers, or rooms without redesigning the network.',
+    tag: 'Scalable',
+  },
+];
+
+export const VLANS = [
+  {
+    id: 10,
+    name: 'Administration',
+    shortName: 'Admin',
+    subnet: '192.168.10.0/24',
+    mask: '255.255.255.0',
+    gateway: '192.168.10.1',
+    router: 'CPL-RTR01',
+    switchName: 'CPL-ADMIN-SW01',
+    switchMgmtIp: '192.168.99.3',
+    hostRange: '192.168.10.11 – 192.168.10.14',
+    hosts: [
+      { name: 'CPL-ADMIN-PC01', ip: '192.168.10.11' },
+      { name: 'CPL-ADMIN-PC02', ip: '192.168.10.12' },
+      { name: 'CPL-ADMIN-PC03', ip: '192.168.10.13' },
+      { name: 'CPL-ADMIN-PC04', ip: '192.168.10.14' },
+    ],
+    server: null,
+    purpose: 'Office computers used by library directors for management, records, and reports.',
+    topBarClass: 'bg-blue-500',
+    headerPillClass: 'border-blue-400/40 bg-blue-500/15 text-blue-300',
+    headerBg: 'from-blue-600 to-blue-700',
+    badgeClass:
+      'bg-blue-100 text-blue-800 border-blue-300 dark:bg-blue-950/70 dark:text-blue-300 dark:border-blue-700/80',
+    dotClass: 'bg-blue-500',
+    ringClass: 'border-blue-300 dark:border-blue-800/80',
+  },
+  {
+    id: 20,
+    name: 'Staff & Librarians',
+    shortName: 'Staff',
+    subnet: '192.168.20.0/24',
+    mask: '255.255.255.0',
+    gateway: '192.168.20.1',
+    router: 'CPL-RTR01',
+    switchName: 'CPL-STAFF-SW01',
+    switchMgmtIp: '192.168.99.4',
+    hostRange: '192.168.20.11 – 192.168.20.14',
+    hosts: [
+      { name: 'CPL-STAFF-PC01', ip: '192.168.20.11' },
+      { name: 'CPL-STAFF-PC02', ip: '192.168.20.12' },
+      { name: 'CPL-STAFF-PC03', ip: '192.168.20.13' },
+      { name: 'CPL-STAFF-PC04', ip: '192.168.20.14' },
+    ],
+    server: null,
+    purpose: 'Workstations for librarians handling book check-outs, returns, and visitor help.',
+    topBarClass: 'bg-teal-500',
+    headerPillClass: 'border-teal-400/40 bg-teal-500/15 text-teal-300',
+    headerBg: 'from-teal-600 to-teal-700',
+    badgeClass:
+      'bg-teal-100 text-teal-800 border-teal-300 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-700/80',
+    dotClass: 'bg-teal-500',
+    ringClass: 'border-teal-300 dark:border-teal-800/80',
+  },
+  {
+    id: 30,
+    name: 'Digital Resources & IT',
+    shortName: 'Digital / IT',
+    subnet: '192.168.30.0/24',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    router: 'CPL-RTR02',
+    switchName: 'CPL-DIGITAL-SW01',
+    switchMgmtIp: '192.168.99.5',
+    hostRange: '192.168.30.10 – 192.168.30.14',
+    hosts: [
+      { name: 'CPL-DIGITAL-PC01', ip: '192.168.30.11' },
+      { name: 'CPL-DIGITAL-PC02', ip: '192.168.30.12' },
+      { name: 'CPL-DIGITAL-PC03', ip: '192.168.30.13' },
+      { name: 'CPL-DIGITAL-PC04', ip: '192.168.30.14' },
+    ],
+    server: { name: 'CPL-MAIN-SERVER', ip: '192.168.30.10' },
+    purpose: 'IT lab computers plus the main library web & DNS server shared across all rooms.',
+    topBarClass: 'bg-indigo-500',
+    headerPillClass: 'border-indigo-400/40 bg-indigo-500/15 text-indigo-300',
+    headerBg: 'from-indigo-600 to-indigo-700',
+    badgeClass:
+      'bg-indigo-100 text-indigo-800 border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-700/80',
+    dotClass: 'bg-indigo-500',
+    ringClass: 'border-indigo-300 dark:border-indigo-800/80',
+  },
+  {
+    id: 40,
+    name: 'Public Reading',
+    shortName: 'Reading',
+    subnet: '192.168.40.0/24',
+    mask: '255.255.255.0',
+    gateway: '192.168.40.1',
+    router: 'CPL-RTR02',
+    switchName: 'CPL-READING-SW01',
+    switchMgmtIp: '192.168.99.6',
+    hostRange: '192.168.40.11 – 192.168.40.14',
+    hosts: [
+      { name: 'CPL-READING-PC01', ip: '192.168.40.11' },
+      { name: 'CPL-READING-PC02', ip: '192.168.40.12' },
+      { name: 'CPL-READING-PC03', ip: '192.168.40.13' },
+      { name: 'CPL-READING-PC04', ip: '192.168.40.14' },
+    ],
+    server: null,
+    purpose: 'Public visitor computers used to browse the online book catalog and website.',
+    topBarClass: 'bg-amber-500',
+    headerPillClass: 'border-amber-400/40 bg-amber-500/15 text-amber-300',
+    headerBg: 'from-amber-600 to-amber-700',
+    badgeClass:
+      'bg-amber-100 text-amber-900 border-amber-300 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700/80',
+    dotClass: 'bg-amber-500',
+    ringClass: 'border-amber-300 dark:border-amber-800/80',
+  },
+  {
+    id: 99,
+    name: 'Switch Management',
+    shortName: 'Management',
+    subnet: '192.168.99.0/24',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    router: 'CPL-RTR01',
+    switchName: 'All 5 Switches',
+    switchMgmtIp: '192.168.99.2 – 192.168.99.6',
+    hostRange: '192.168.99.2 – 192.168.99.6',
+    hosts: [
+      { name: 'CPL-CORE-SW01', ip: '192.168.99.2' },
+      { name: 'CPL-ADMIN-SW01', ip: '192.168.99.3' },
+      { name: 'CPL-STAFF-SW01', ip: '192.168.99.4' },
+      { name: 'CPL-DIGITAL-SW01', ip: '192.168.99.5' },
+      { name: 'CPL-READING-SW01', ip: '192.168.99.6' },
+    ],
+    server: null,
+    purpose: 'Private admin-only network used to remotely manage and SSH into every switch.',
+    topBarClass: 'bg-violet-500',
+    headerPillClass: 'border-violet-400/40 bg-violet-500/15 text-violet-300',
+    headerBg: 'from-slate-700 to-violet-800',
+    badgeClass:
+      'bg-violet-100 text-violet-800 border-violet-300 dark:bg-violet-950/70 dark:text-violet-300 dark:border-violet-700/80',
+    dotClass: 'bg-violet-500',
+    ringClass: 'border-violet-300 dark:border-violet-800/80',
+  },
+];
+
+export const ROUTER_POINT_TO_POINT = {
+  subnet: '192.168.100.0/30',
+  mask: '255.255.255.252',
+  cable: 'Copper Cross-Over',
+  endpoints: [
+    {
+      device: 'CPL-RTR01',
+      ip: '192.168.100.1',
+      nextHopToPeer: '192.168.100.2',
+      ownedVlans: 'VLAN 10 (Admin), VLAN 20 (Staff), VLAN 99 (Management)',
+      staticRoutes: ['192.168.30.0/24 via 192.168.100.2', '192.168.40.0/24 via 192.168.100.2'],
+    },
+    {
+      device: 'CPL-RTR02',
+      ip: '192.168.100.2',
+      nextHopToPeer: '192.168.100.1',
+      ownedVlans: 'VLAN 30 (Digital / IT), VLAN 40 (Public Reading)',
+      staticRoutes: [
+        '192.168.10.0/24 via 192.168.100.1',
+        '192.168.20.0/24 via 192.168.100.1',
+        '192.168.99.0/24 via 192.168.100.1',
+      ],
+    },
+  ],
+};
+
+export const SERVER_SERVICES = {
+  hostname: 'CPL-MAIN-SERVER',
+  model: 'Server-PT',
+  ip: '192.168.30.10',
+  mask: '255.255.255.0',
+  gateway: '192.168.30.1',
+  dns: '192.168.30.10',
+  department: 'VLAN 30 — Digital Resources & IT',
+  http: {
+    status: 'Active (HTTP On)',
+    role: 'Serves the library home page and book catalog portal to every workstation.',
+  },
+  dnsRecords: [
+    { name: 'library.local', type: 'A Record', address: '192.168.30.10' },
+    { name: 'catalog.library.local', type: 'A Record', address: '192.168.30.10' },
+  ],
+};
+
+// Note: Port & uplink details appear ONLY in Section 3's 24-Device Inventory Explorer as requested.
+export const ALL_DEVICES = [
+  {
+    hostname: 'CPL-RTR01',
+    category: 'Router',
+    model: 'Cisco 2911',
+    vlanId: '10, 20, 99',
+    department: 'Routing Layer',
+    ip: '192.168.100.1 (Gig0/1) | .10.1, .20.1, .99.1 (Gig0/0)',
+    primaryIp: '192.168.100.1',
+    mask: '255.255.255.252 / .0',
+    gateway: 'Default Gateway Router',
+    dns: '—',
+    uplink: 'Gig0/0 → CPL-CORE-SW01 (Gig0/1) | Gig0/1 → CPL-RTR02 (Gig0/1)',
+  },
+  {
+    hostname: 'CPL-RTR02',
+    category: 'Router',
+    model: 'Cisco 2911',
+    vlanId: '30, 40',
+    department: 'Routing Layer',
+    ip: '192.168.100.2 (Gig0/1) | .30.1, .40.1 (Gig0/0)',
+    primaryIp: '192.168.100.2',
+    mask: '255.255.255.252 / .0',
+    gateway: 'Default Gateway Router',
+    dns: '—',
+    uplink: 'Gig0/0 → CPL-CORE-SW01 (Gig0/2) | Gig0/1 → CPL-RTR01 (Gig0/1)',
+  },
+  {
+    hostname: 'CPL-CORE-SW01',
+    category: 'Switch',
+    model: 'Cisco 2960-24TT',
+    vlanId: '99',
+    department: 'Core Switching',
+    ip: '192.168.99.2',
+    primaryIp: '192.168.99.2',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    dns: '—',
+    uplink: 'Gig0/1 → RTR01, Gig0/2 → RTR02, Fa0/1–4 → Dept Switches',
+  },
+  {
+    hostname: 'CPL-ADMIN-SW01',
+    category: 'Switch',
+    model: 'Cisco 2960-24TT',
+    vlanId: '99',
+    department: 'Administration',
+    ip: '192.168.99.3',
+    primaryIp: '192.168.99.3',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    dns: '—',
+    uplink: 'Fa0/24 → CPL-CORE-SW01 (Fa0/1)',
+  },
+  {
+    hostname: 'CPL-STAFF-SW01',
+    category: 'Switch',
+    model: 'Cisco 2960-24TT',
+    vlanId: '99',
+    department: 'Staff & Librarians',
+    ip: '192.168.99.4',
+    primaryIp: '192.168.99.4',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    dns: '—',
+    uplink: 'Fa0/24 → CPL-CORE-SW01 (Fa0/2)',
+  },
+  {
+    hostname: 'CPL-DIGITAL-SW01',
+    category: 'Switch',
+    model: 'Cisco 2960-24TT',
+    vlanId: '99',
+    department: 'Digital Resources & IT',
+    ip: '192.168.99.5',
+    primaryIp: '192.168.99.5',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    dns: '—',
+    uplink: 'Fa0/24 → CPL-CORE-SW01 (Fa0/3)',
+  },
+  {
+    hostname: 'CPL-READING-SW01',
+    category: 'Switch',
+    model: 'Cisco 2960-24TT',
+    vlanId: '99',
+    department: 'Public Reading',
+    ip: '192.168.99.6',
+    primaryIp: '192.168.99.6',
+    mask: '255.255.255.0',
+    gateway: '192.168.99.1',
+    dns: '—',
+    uplink: 'Fa0/24 → CPL-CORE-SW01 (Fa0/4)',
+  },
+  {
+    hostname: 'CPL-MAIN-SERVER',
+    category: 'Server',
+    model: 'Server-PT',
+    vlanId: '30',
+    department: 'Digital Resources & IT',
+    ip: '192.168.30.10',
+    primaryIp: '192.168.30.10',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-DIGITAL-SW01 (Fa0/1)',
+  },
+  {
+    hostname: 'CPL-ADMIN-PC01',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '10',
+    department: 'Administration',
+    ip: '192.168.10.11',
+    primaryIp: '192.168.10.11',
+    mask: '255.255.255.0',
+    gateway: '192.168.10.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-ADMIN-SW01 (Fa0/1)',
+  },
+  {
+    hostname: 'CPL-ADMIN-PC02',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '10',
+    department: 'Administration',
+    ip: '192.168.10.12',
+    primaryIp: '192.168.10.12',
+    mask: '255.255.255.0',
+    gateway: '192.168.10.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-ADMIN-SW01 (Fa0/2)',
+  },
+  {
+    hostname: 'CPL-ADMIN-PC03',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '10',
+    department: 'Administration',
+    ip: '192.168.10.13',
+    primaryIp: '192.168.10.13',
+    mask: '255.255.255.0',
+    gateway: '192.168.10.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-ADMIN-SW01 (Fa0/3)',
+  },
+  {
+    hostname: 'CPL-ADMIN-PC04',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '10',
+    department: 'Administration',
+    ip: '192.168.10.14',
+    primaryIp: '192.168.10.14',
+    mask: '255.255.255.0',
+    gateway: '192.168.10.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-ADMIN-SW01 (Fa0/4)',
+  },
+  {
+    hostname: 'CPL-STAFF-PC01',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '20',
+    department: 'Staff & Librarians',
+    ip: '192.168.20.11',
+    primaryIp: '192.168.20.11',
+    mask: '255.255.255.0',
+    gateway: '192.168.20.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-STAFF-SW01 (Fa0/1)',
+  },
+  {
+    hostname: 'CPL-STAFF-PC02',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '20',
+    department: 'Staff & Librarians',
+    ip: '192.168.20.12',
+    primaryIp: '192.168.20.12',
+    mask: '255.255.255.0',
+    gateway: '192.168.20.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-STAFF-SW01 (Fa0/2)',
+  },
+  {
+    hostname: 'CPL-STAFF-PC03',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '20',
+    department: 'Staff & Librarians',
+    ip: '192.168.20.13',
+    primaryIp: '192.168.20.13',
+    mask: '255.255.255.0',
+    gateway: '192.168.20.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-STAFF-SW01 (Fa0/3)',
+  },
+  {
+    hostname: 'CPL-STAFF-PC04',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '20',
+    department: 'Staff & Librarians',
+    ip: '192.168.20.14',
+    primaryIp: '192.168.20.14',
+    mask: '255.255.255.0',
+    gateway: '192.168.20.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-STAFF-SW01 (Fa0/4)',
+  },
+  {
+    hostname: 'CPL-DIGITAL-PC01',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '30',
+    department: 'Digital Resources & IT',
+    ip: '192.168.30.11',
+    primaryIp: '192.168.30.11',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-DIGITAL-SW01 (Fa0/2)',
+  },
+  {
+    hostname: 'CPL-DIGITAL-PC02',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '30',
+    department: 'Digital Resources & IT',
+    ip: '192.168.30.12',
+    primaryIp: '192.168.30.12',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-DIGITAL-SW01 (Fa0/3)',
+  },
+  {
+    hostname: 'CPL-DIGITAL-PC03',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '30',
+    department: 'Digital Resources & IT',
+    ip: '192.168.30.13',
+    primaryIp: '192.168.30.13',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-DIGITAL-SW01 (Fa0/4)',
+  },
+  {
+    hostname: 'CPL-DIGITAL-PC04',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '30',
+    department: 'Digital Resources & IT',
+    ip: '192.168.30.14',
+    primaryIp: '192.168.30.14',
+    mask: '255.255.255.0',
+    gateway: '192.168.30.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-DIGITAL-SW01 (Fa0/5)',
+  },
+  {
+    hostname: 'CPL-READING-PC01',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '40',
+    department: 'Public Reading',
+    ip: '192.168.40.11',
+    primaryIp: '192.168.40.11',
+    mask: '255.255.255.0',
+    gateway: '192.168.40.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-READING-SW01 (Fa0/1)',
+  },
+  {
+    hostname: 'CPL-READING-PC02',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '40',
+    department: 'Public Reading',
+    ip: '192.168.40.12',
+    primaryIp: '192.168.40.12',
+    mask: '255.255.255.0',
+    gateway: '192.168.40.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-READING-SW01 (Fa0/2)',
+  },
+  {
+    hostname: 'CPL-READING-PC03',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '40',
+    department: 'Public Reading',
+    ip: '192.168.40.13',
+    primaryIp: '192.168.40.13',
+    mask: '255.255.255.0',
+    gateway: '192.168.40.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-READING-SW01 (Fa0/3)',
+  },
+  {
+    hostname: 'CPL-READING-PC04',
+    category: 'PC',
+    model: 'PC-PT',
+    vlanId: '40',
+    department: 'Public Reading',
+    ip: '192.168.40.14',
+    primaryIp: '192.168.40.14',
+    mask: '255.255.255.0',
+    gateway: '192.168.40.1',
+    dns: '192.168.30.10',
+    uplink: 'FastEthernet0 → CPL-READING-SW01 (Fa0/4)',
+  },
+];
+
+// Coordinates on a 760x360 SVG canvas for the interactive Packet Flow Simulator
+export const SIMULATOR_NODES = {
+  rtr01: { id: 'rtr01', label: 'CPL-RTR01', sub: 'VLAN 10, 20, 99', x: 255, y: 58, kind: 'router' },
+  rtr02: { id: 'rtr02', label: 'CPL-RTR02', sub: 'VLAN 30, 40', x: 505, y: 58, kind: 'router' },
+  core: { id: 'core', label: 'CPL-CORE-SW01', sub: '192.168.99.2', x: 380, y: 152, kind: 'switch' },
+  adminSw: { id: 'adminSw', label: 'CPL-ADMIN-SW01', sub: 'VLAN 10', x: 110, y: 152, kind: 'switch' },
+  staffSw: { id: 'staffSw', label: 'CPL-STAFF-SW01', sub: 'VLAN 20', x: 268, y: 252, kind: 'switch' },
+  digitalSw: { id: 'digitalSw', label: 'CPL-DIGITAL-SW01', sub: 'VLAN 30', x: 522, y: 252, kind: 'switch' },
+  readingSw: { id: 'readingSw', label: 'CPL-READING-SW01', sub: 'VLAN 40', x: 650, y: 152, kind: 'switch' },
+  adminPc1: { id: 'adminPc1', label: 'ADMIN-PC01', sub: '192.168.10.11', x: 58, y: 282, kind: 'pc' },
+  adminPc2: { id: 'adminPc2', label: 'ADMIN-PC02', sub: '192.168.10.12', x: 156, y: 282, kind: 'pc' },
+  staffPc1: { id: 'staffPc1', label: 'STAFF-PC01', sub: '192.168.20.11', x: 268, y: 346, kind: 'pc' },
+  server: { id: 'server', label: 'MAIN-SERVER', sub: '192.168.30.10', x: 394, y: 252, kind: 'server' },
+  readingPc1: { id: 'readingPc1', label: 'READING-PC01', sub: '192.168.40.11', x: 650, y: 282, kind: 'pc' },
+};
+
+export const SIMULATOR_EDGES = [
+  ['rtr01', 'rtr02'],
+  ['rtr01', 'core'],
+  ['rtr02', 'core'],
+  ['adminSw', 'core'],
+  ['staffSw', 'core'],
+  ['digitalSw', 'core'],
+  ['readingSw', 'core'],
+  ['adminPc1', 'adminSw'],
+  ['adminPc2', 'adminSw'],
+  ['staffPc1', 'staffSw'],
+  ['server', 'digitalSw'],
+  ['readingPc1', 'readingSw'],
+];
+
+export const PACKET_SCENARIOS = [
+  {
+    id: 'intra-vlan-ping',
+    badge: 'Scenario 01',
+    shortTitle: 'Same Department Ping',
+    fromLabel: 'ADMIN-PC01',
+    toLabel: 'ADMIN-PC02',
+    scopeTag: 'Local Switch • VLAN 10',
+    title: '1. Same Department Ping (Admin PC01 → Admin PC02)',
+    summary: 'Both computers sit in the same room and VLAN 10, so traffic stays inside the local switch.',
+    protocol: 'ICMP Ping',
+    source: 'CPL-ADMIN-PC01 (192.168.10.11)',
+    destination: 'CPL-ADMIN-PC02 (192.168.10.12)',
+    hops: [
+      {
+        nodeId: 'adminPc1',
+        node: 'CPL-ADMIN-PC01',
+        role: 'Starting Computer (VLAN 10)',
+        ip: '192.168.10.11',
+        layer2: 'Checks the destination address and sees 192.168.10.12 is in the exact same VLAN 10 subnet.',
+        layer3: 'Creates a ping request packet addressed directly from 192.168.10.11 to 192.168.10.12.',
+      },
+      {
+        nodeId: 'adminSw',
+        node: 'CPL-ADMIN-SW01',
+        role: 'Department Switch',
+        ip: 'Mgmt 192.168.99.3',
+        layer2: 'Looks up Admin PC02 in its local switch table and forwards the frame right across inside VLAN 10.',
+        layer3: 'No router is needed because both computers share the same subnet.',
+      },
+      {
+        nodeId: 'adminPc2',
+        node: 'CPL-ADMIN-PC02',
+        role: 'Destination Computer (VLAN 10)',
+        ip: '192.168.10.12',
+        layer2: 'Receives the Ethernet frame addressed to its network card.',
+        layer3: 'Processes the ping and sends back a successful reply to Admin PC01.',
+      },
+    ],
+  },
+  {
+    id: 'inter-vlan-same-router',
+    badge: 'Scenario 02',
+    shortTitle: 'Cross-Department (Same Router)',
+    fromLabel: 'ADMIN-PC01',
+    toLabel: 'STAFF-PC01',
+    scopeTag: 'VLAN 10 → VLAN 20 via RTR01',
+    title: '2. Cross-Department on Same Router (Admin PC01 → Staff PC01)',
+    summary: 'Traffic travels from VLAN 10 up to CPL-RTR01, gets routed to VLAN 20, and returns to Staff.',
+    protocol: 'ICMP Ping (Inter-VLAN)',
+    source: 'CPL-ADMIN-PC01 (192.168.10.11)',
+    destination: 'CPL-STAFF-PC01 (192.168.20.11)',
+    hops: [
+      {
+        nodeId: 'adminPc1',
+        node: 'CPL-ADMIN-PC01',
+        role: 'Starting Computer (VLAN 10)',
+        ip: '192.168.10.11',
+        layer2: 'Sees 192.168.20.11 is in a different department, so it hands the frame to its gateway router.',
+        layer3: 'Sends packet toward default gateway 192.168.10.1 (CPL-RTR01).',
+      },
+      {
+        nodeId: 'adminSw',
+        node: 'CPL-ADMIN-SW01',
+        role: 'Admin Switch',
+        ip: '192.168.99.3',
+        layer2: 'Tags the frame as VLAN 10 and passes it up to the Core Switch.',
+        layer3: 'Switches the tagged frame toward the router.',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Forwards the VLAN 10 traffic directly to CPL-RTR01.',
+        layer3: 'Carries traffic cleanly without mixing other VLANs.',
+      },
+      {
+        nodeId: 'rtr01',
+        node: 'CPL-RTR01',
+        role: 'Gateway Router (VLAN 10 → VLAN 20)',
+        ip: '192.168.10.1 → 192.168.20.1',
+        layer2: 'Switches the VLAN tag from VLAN 10 to VLAN 20 and sends it back down.',
+        layer3: 'Knows both VLAN 10 and VLAN 20 directly, so it routes the packet straight across.',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Directs the newly tagged VLAN 20 frame down to the Staff Switch.',
+        layer3: 'Passes traffic down to the destination department.',
+      },
+      {
+        nodeId: 'staffSw',
+        node: 'CPL-STAFF-SW01',
+        role: 'Staff Switch',
+        ip: '192.168.99.4',
+        layer2: 'Removes the VLAN 20 tag and hands the frame to Staff PC01.',
+        layer3: 'Delivers the frame inside VLAN 20.',
+      },
+      {
+        nodeId: 'staffPc1',
+        node: 'CPL-STAFF-PC01',
+        role: 'Destination Computer (VLAN 20)',
+        ip: '192.168.20.11',
+        layer2: 'Accepts the frame and prepares the ping reply.',
+        layer3: 'Replies back through gateway 192.168.20.1.',
+      },
+    ],
+  },
+  {
+    id: 'cross-router-web',
+    badge: 'Scenario 03',
+    shortTitle: 'Public Visitor Opens Website',
+    fromLabel: 'READING-PC01',
+    toLabel: 'library.local',
+    scopeTag: 'Web & DNS • VLAN 40 → 30',
+    title: '3. Public Visitor Opens Website (Reading PC01 → library.local)',
+    summary: 'A Public Reading PC asks CPL-MAIN-SERVER for library.local and loads the library portal via CPL-RTR02.',
+    protocol: 'DNS + HTTP Web Access',
+    source: 'CPL-READING-PC01 (192.168.40.11)',
+    destination: 'CPL-MAIN-SERVER (192.168.30.10)',
+    hops: [
+      {
+        nodeId: 'readingPc1',
+        node: 'CPL-READING-PC01',
+        role: 'Visitor Computer (VLAN 40)',
+        ip: '192.168.40.11',
+        layer2: 'Prepares a DNS lookup for "library.local" and sends it toward its gateway.',
+        layer3: 'Targets DNS & Web Server 192.168.30.10 via gateway 192.168.40.1.',
+      },
+      {
+        nodeId: 'readingSw',
+        node: 'CPL-READING-SW01',
+        role: 'Reading Switch',
+        ip: '192.168.99.6',
+        layer2: 'Tags the visitor request with VLAN 40 and sends it to the Core Switch.',
+        layer3: 'Keeps visitor traffic isolated from staff and admin PCs.',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Forwards VLAN 40 traffic up to CPL-RTR02.',
+        layer3: 'Routes packet to the router managing VLAN 30 and VLAN 40.',
+      },
+      {
+        nodeId: 'rtr02',
+        node: 'CPL-RTR02',
+        role: 'Gateway Router (VLAN 40 → VLAN 30)',
+        ip: '192.168.40.1 → 192.168.30.1',
+        layer2: 'Re-tags the packet from VLAN 40 to VLAN 30.',
+        layer3: 'Routes the request to the Digital Resources & IT subnet (192.168.30.0/24).',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Passes the VLAN 30 request down to the Digital Switch.',
+        layer3: 'Steers traffic to the server room.',
+      },
+      {
+        nodeId: 'digitalSw',
+        node: 'CPL-DIGITAL-SW01',
+        role: 'Digital / IT Switch',
+        ip: '192.168.99.5',
+        layer2: 'Strips the VLAN 30 tag and delivers the frame straight to the server.',
+        layer3: 'Final local delivery step.',
+      },
+      {
+        nodeId: 'server',
+        node: 'CPL-MAIN-SERVER',
+        role: 'Library Web & DNS Server',
+        ip: '192.168.30.10',
+        layer2: 'Receives the request on its network adapter.',
+        layer3: 'DNS answers library.local → 192.168.30.10, and HTTP sends back the Library Web Page.',
+      },
+    ],
+  },
+  {
+    id: 'cross-router-admin-server',
+    badge: 'Scenario 04',
+    shortTitle: 'Across Both Routers to Server',
+    fromLabel: 'ADMIN-PC01',
+    toLabel: 'MAIN-SERVER',
+    scopeTag: 'Static Route • RTR01 ↔ RTR02',
+    title: '4. Across Both Routers (Admin PC01 → CPL-MAIN-SERVER)',
+    summary: 'Admin PC01 reaches the Main Server by crossing the direct static-route link between CPL-RTR01 and CPL-RTR02.',
+    protocol: 'Static Routing + HTTP',
+    source: 'CPL-ADMIN-PC01 (192.168.10.11)',
+    destination: 'CPL-MAIN-SERVER (192.168.30.10)',
+    hops: [
+      {
+        nodeId: 'adminPc1',
+        node: 'CPL-ADMIN-PC01',
+        role: 'Admin Computer (VLAN 10)',
+        ip: '192.168.10.11',
+        layer2: 'Sends request for 192.168.30.10 toward its default gateway.',
+        layer3: 'Gateway 192.168.10.1 belongs to CPL-RTR01.',
+      },
+      {
+        nodeId: 'adminSw',
+        node: 'CPL-ADMIN-SW01',
+        role: 'Admin Switch',
+        ip: '192.168.99.3',
+        layer2: 'Tags frame with VLAN 10 and forwards to Core.',
+        layer3: 'Layer 2 switching step.',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Delivers VLAN 10 frame up to CPL-RTR01.',
+        layer3: 'Transit switching.',
+      },
+      {
+        nodeId: 'rtr01',
+        node: 'CPL-RTR01',
+        role: 'First Router (Static Route Hop)',
+        ip: '192.168.100.1',
+        layer2: 'Forwards packet across the direct router-to-router cable.',
+        layer3: 'Uses static route "192.168.30.0/24 via 192.168.100.2" to reach CPL-RTR02.',
+      },
+      {
+        nodeId: 'rtr02',
+        node: 'CPL-RTR02',
+        role: 'Second Router (VLAN 30 Gateway)',
+        ip: '192.168.100.2 → 192.168.30.1',
+        layer2: 'Tags the frame for VLAN 30 and sends it down toward the Core Switch.',
+        layer3: 'Sees 192.168.30.0/24 directly connected and forwards toward CPL-MAIN-SERVER.',
+      },
+      {
+        nodeId: 'core',
+        node: 'CPL-CORE-SW01',
+        role: 'Core Switch',
+        ip: '192.168.99.2',
+        layer2: 'Sends VLAN 30 frame down to Digital Switch.',
+        layer3: 'Transit switching.',
+      },
+      {
+        nodeId: 'digitalSw',
+        node: 'CPL-DIGITAL-SW01',
+        role: 'Digital / IT Switch',
+        ip: '192.168.99.5',
+        layer2: 'Delivers the untagged frame directly to the server.',
+        layer3: 'Final local delivery.',
+      },
+      {
+        nodeId: 'server',
+        node: 'CPL-MAIN-SERVER',
+        role: 'Central Library Server',
+        ip: '192.168.30.10',
+        layer2: 'Accepts frame and serves data.',
+        layer3: 'Replies back along the reverse path via 192.168.100.1.',
+      },
+    ],
+  },
+];
+
+export const PT_DEVICE_GROUPS = [
+  {
+    group: 'Routers (2 Devices)',
+    ptPath: 'Network Devices → Routers → 2911',
+    color: 'sky',
+    items: [
+      { name: 'CPL-RTR01', role: 'Gateways for Admin (10), Staff (20), Management (99)' },
+      { name: 'CPL-RTR02', role: 'Gateways for Digital/IT (30), Public Reading (40)' },
+    ],
+  },
+  {
+    group: 'Core & Room Switches (5 Devices)',
+    ptPath: 'Network Devices → Switches → 2960-24TT',
+    color: 'teal',
+    items: [
+      { name: 'CPL-CORE-SW01', role: 'Center switch connecting both routers & 4 room switches (192.168.99.2)' },
+      { name: 'CPL-ADMIN-SW01', role: 'Administration switch (192.168.99.3)' },
+      { name: 'CPL-STAFF-SW01', role: 'Staff & Librarians switch (192.168.99.4)' },
+      { name: 'CPL-DIGITAL-SW01', role: 'Digital / IT & Server switch (192.168.99.5)' },
+      { name: 'CPL-READING-SW01', role: 'Public Reading switch (192.168.99.6)' },
+    ],
+  },
+  {
+    group: 'Workstations & Server (17 Devices)',
+    ptPath: 'End Devices → PC-PT (16×) & Server-PT (1×)',
+    color: 'indigo',
+    items: [
+      { name: 'CPL-ADMIN-PC01 .. PC04', role: '4 PCs in VLAN 10 (192.168.10.11 – .14)' },
+      { name: 'CPL-STAFF-PC01 .. PC04', role: '4 PCs in VLAN 20 (192.168.20.11 – .14)' },
+      { name: 'CPL-DIGITAL-PC01 .. PC04', role: '4 PCs in VLAN 30 (192.168.30.11 – .14)' },
+      { name: 'CPL-READING-PC01 .. PC04', role: '4 PCs in VLAN 40 (192.168.40.11 – .14)' },
+      { name: 'CPL-MAIN-SERVER', role: '1 Central Web & DNS Server (192.168.30.10)' },
+    ],
+  },
+];
+
+// Simple cabling table WITHOUT port numbers (per user rule)
+export const CABLING_RULES = [
+  {
+    connection: 'PCs ↔ Department Switch',
+    cableType: 'Copper Straight-Through',
+    note: 'Used whenever connecting a computer to a switch.',
+  },
+  {
+    connection: 'CPL-MAIN-SERVER ↔ Digital Switch',
+    cableType: 'Copper Straight-Through',
+    note: 'Used when connecting the server to the switch.',
+  },
+  {
+    connection: 'Core Switch ↔ Routers',
+    cableType: 'Copper Straight-Through',
+    note: 'Connects the center switch up to CPL-RTR01 and CPL-RTR02.',
+  },
+  {
+    connection: 'Core Switch ↔ Department Switches',
+    cableType: 'Copper Cross-Over',
+    note: 'Standard Cisco cable when connecting two switches together.',
+  },
+  {
+    connection: 'CPL-RTR01 ↔ CPL-RTR02',
+    cableType: 'Copper Cross-Over',
+    note: 'Direct cable linking the two routers (192.168.100.0/30).',
+  },
+];
+
+export const SERVER_SETUP_STEPS = [
+  {
+    title: '1. Set Fixed Server IP',
+    path: 'Click CPL-MAIN-SERVER → Desktop → IP Configuration → Static',
+    fields: [
+      { label: 'IPv4 Address', value: '192.168.30.10' },
+      { label: 'Subnet Mask', value: '255.255.255.0' },
+      { label: 'Default Gateway', value: '192.168.30.1' },
+      { label: 'DNS Server', value: '192.168.30.10' },
+    ],
+  },
+  {
+    title: '2. Turn On Web Hosting (HTTP)',
+    path: 'CPL-MAIN-SERVER → Services → HTTP',
+    fields: [
+      { label: 'HTTP Service', value: 'On' },
+      { label: 'HTTPS Service', value: 'On (optional)' },
+      { label: 'Welcome Page', value: 'Edit index.html for Central Public Library' },
+    ],
+  },
+  {
+    title: '3. Add Website Names (DNS)',
+    path: 'CPL-MAIN-SERVER → Services → DNS → DNS Service: On',
+    fields: [
+      { label: 'Record 1 (A Record)', value: 'library.local → 192.168.30.10' },
+      { label: 'Record 2 (A Record)', value: 'catalog.library.local → 192.168.30.10' },
+    ],
+  },
+];
+
+export const SWITCH_CLI_CONFIGS = [
+  {
+    id: 'core-sw',
+    hostname: 'CPL-CORE-SW01',
+    subtitle: 'Center Switch • All VLANs + Management IP 192.168.99.2',
+    explanation:
+      'Creates all 5 VLANs, sets trunk links to both routers and all 4 room switches, and assigns Management IP 192.168.99.2.',
+    commands: `enable
+configure terminal
+hostname CPL-CORE-SW01
+
+! Create all 5 library VLANs
+vlan 10
+ name ADMINISTRATION
+vlan 20
+ name STAFF
+vlan 30
+ name DIGITAL_IT
+vlan 40
+ name PUBLIC_READING
+vlan 99
+ name MANAGEMENT
+exit
+
+! Trunk links to routers
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+ no shutdown
+exit
+
+interface GigabitEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 30,40
+ no shutdown
+exit
+
+! Trunk links to departmental switches
+interface FastEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+ no shutdown
+exit
+
+interface FastEthernet0/2
+ switchport mode trunk
+ switchport trunk allowed vlan 20,99
+ no shutdown
+exit
+
+interface FastEthernet0/3
+ switchport mode trunk
+ switchport trunk allowed vlan 30,99
+ no shutdown
+exit
+
+interface FastEthernet0/4
+ switchport mode trunk
+ switchport trunk allowed vlan 40,99
+ no shutdown
+exit
+
+! Assign Management IP address to the switch
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+end
+copy running-config startup-config`,
+  },
+  {
+    id: 'admin-sw',
+    hostname: 'CPL-ADMIN-SW01',
+    subtitle: 'Admin Switch • VLAN 10 + Management IP 192.168.99.3',
+    explanation:
+      'Sets up VLAN 10 for the 4 Admin PCs, enables the trunk up to the Core Switch, and gives this switch IP 192.168.99.3.',
+    commands: `enable
+configure terminal
+hostname CPL-ADMIN-SW01
+
+vlan 10
+ name ADMINISTRATION
+vlan 99
+ name MANAGEMENT
+exit
+
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 10,99
+ no shutdown
+exit
+
+interface range FastEthernet0/1 - 4
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ no shutdown
+exit
+
+interface vlan 99
+ ip address 192.168.99.3 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+end
+copy running-config startup-config`,
+  },
+  {
+    id: 'staff-sw',
+    hostname: 'CPL-STAFF-SW01',
+    subtitle: 'Staff Switch • VLAN 20 + Management IP 192.168.99.4',
+    explanation:
+      'Sets up VLAN 20 for the 4 Staff PCs, enables the trunk up to the Core Switch, and gives this switch IP 192.168.99.4.',
+    commands: `enable
+configure terminal
+hostname CPL-STAFF-SW01
+
+vlan 20
+ name STAFF
+vlan 99
+ name MANAGEMENT
+exit
+
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 20,99
+ no shutdown
+exit
+
+interface range FastEthernet0/1 - 4
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+exit
+
+interface vlan 99
+ ip address 192.168.99.4 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+end
+copy running-config startup-config`,
+  },
+  {
+    id: 'digital-sw',
+    hostname: 'CPL-DIGITAL-SW01',
+    subtitle: 'Digital / IT Switch • VLAN 30 + Management IP 192.168.99.5',
+    explanation:
+      'Places CPL-MAIN-SERVER and the 4 Digital PCs into VLAN 30, enables the trunk to Core, and gives this switch IP 192.168.99.5.',
+    commands: `enable
+configure terminal
+hostname CPL-DIGITAL-SW01
+
+vlan 30
+ name DIGITAL_IT
+vlan 99
+ name MANAGEMENT
+exit
+
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 30,99
+ no shutdown
+exit
+
+interface range FastEthernet0/1 - 5
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ no shutdown
+exit
+
+interface vlan 99
+ ip address 192.168.99.5 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+end
+copy running-config startup-config`,
+  },
+  {
+    id: 'reading-sw',
+    hostname: 'CPL-READING-SW01',
+    subtitle: 'Reading Switch • VLAN 40 + Management IP 192.168.99.6',
+    explanation:
+      'Sets up VLAN 40 for the 4 Public Reading PCs, enables the trunk to Core, and gives this switch IP 192.168.99.6.',
+    commands: `enable
+configure terminal
+hostname CPL-READING-SW01
+
+vlan 40
+ name PUBLIC_READING
+vlan 99
+ name MANAGEMENT
+exit
+
+interface FastEthernet0/24
+ switchport mode trunk
+ switchport trunk allowed vlan 40,99
+ no shutdown
+exit
+
+interface range FastEthernet0/1 - 4
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ no shutdown
+exit
+
+interface vlan 99
+ ip address 192.168.99.6 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+end
+copy running-config startup-config`,
+  },
+];
+
+export const ROUTER_CLI_CONFIGS = [
+  {
+    id: 'rtr01',
+    hostname: 'CPL-RTR01',
+    subtitle: 'Gateways for VLAN 10, 20, 99 + Static Routes to CPL-RTR02',
+    explanation:
+      'Adds gateway IP addresses for Admin (192.168.10.1), Staff (192.168.20.1), and Management (192.168.99.1), configures the router-to-router IP (192.168.100.1), and adds static routes to VLAN 30 and 40.',
+    commands: `enable
+configure terminal
+hostname CPL-RTR01
+
+! Turn on the main trunk link to the Core Switch
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+exit
+
+! Gateway IP addresses for VLAN 10, 20, and 99
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+exit
+
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+exit
+
+interface GigabitEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 192.168.99.1 255.255.255.0
+exit
+
+! Direct link IP to CPL-RTR02
+interface GigabitEthernet0/1
+ ip address 192.168.100.1 255.255.255.252
+ no shutdown
+exit
+
+! Static routes to reach VLAN 30 and VLAN 40
+ip route 192.168.30.0 255.255.255.0 192.168.100.2
+ip route 192.168.40.0 255.255.255.0 192.168.100.2
+
+end
+copy running-config startup-config`,
+  },
+  {
+    id: 'rtr02',
+    hostname: 'CPL-RTR02',
+    subtitle: 'Gateways for VLAN 30, 40 + Static Routes to CPL-RTR01',
+    explanation:
+      'Adds gateway IP addresses for Digital/IT (192.168.30.1) and Public Reading (192.168.40.1), configures the router-to-router IP (192.168.100.2), and adds static routes back to VLAN 10, 20, and 99.',
+    commands: `enable
+configure terminal
+hostname CPL-RTR02
+
+! Turn on the main trunk link to the Core Switch
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+exit
+
+! Gateway IP addresses for VLAN 30 and 40
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+exit
+
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+exit
+
+! Direct link IP to CPL-RTR01
+interface GigabitEthernet0/1
+ ip address 192.168.100.2 255.255.255.252
+ no shutdown
+exit
+
+! Static routes to reach VLAN 10, 20, and 99
+ip route 192.168.10.0 255.255.255.0 192.168.100.1
+ip route 192.168.20.0 255.255.255.0 192.168.100.1
+ip route 192.168.99.0 255.255.255.0 192.168.100.1
+
+end
+copy running-config startup-config`,
+  },
+];
+
+export const PT_COMMAND_CHEATSHEET = [
+  {
+    id: 'add-ip-router',
+    title: 'Add IP Address to a Router Interface',
+    summary: 'How to assign an IPv4 address and turn on a Cisco 2911 router interface.',
+    code: `enable
+configure terminal
+interface <interface-name>
+ ip address <ip-address> <subnet-mask>
+ no shutdown
+exit`,
+  },
+  {
+    id: 'add-ip-switch',
+    title: 'Add Management IP to a Switch (VLAN 99)',
+    summary: 'Gives a Cisco 2960 switch its own IP address and default gateway for testing & SSH.',
+    code: `enable
+configure terminal
+interface vlan 99
+ ip address 192.168.99.x 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1`,
+  },
+  {
+    id: 'test-pc-to-switch',
+    title: 'Test Any PC → Its Switch & Core Switch',
+    summary: 'Run from Desktop → Command Prompt on a PC to confirm the PC reaches its switch and core switch.',
+    code: `# Check the PC's own IP, Gateway & DNS first
+ipconfig
+
+# Ping your department switch (choose yours):
+ping 192.168.99.3   ! Admin Switch
+ping 192.168.99.4   ! Staff Switch
+ping 192.168.99.5   ! Digital Switch
+ping 192.168.99.6   ! Reading Switch
+
+# Ping the Core Switch
+ping 192.168.99.2`,
+  },
+  {
+    id: 'test-switch-to-devices',
+    title: 'Test From Switch CLI → Connected Devices & Gateway',
+    summary: 'Run directly in Switch CLI to verify the switch can reach its gateway and library server.',
+    code: `# From Switch privileged mode (#)
+ping 192.168.99.1   ! Ping Management Gateway (CPL-RTR01)
+ping 192.168.10.11  ! Ping Admin PC01
+ping 192.168.30.10  ! Ping Main Server`,
+  },
+];
+
+export const VERIFICATION_GROUPS = [
+  {
+    id: 'end-device',
+    title: '1. PC Command Prompt & Web Browser Tests',
+    description: 'Open any PC → Desktop → Command Prompt (or Web Browser) and run these simple checks.',
+    commands: [
+      {
+        label: 'Check PC IP, Gateway & DNS',
+        cmd: 'ipconfig /all',
+        expectation: 'Shows your PC IP (e.g. 192.168.10.11), mask 255.255.255.0, gateway, and DNS 192.168.30.10.',
+      },
+      {
+        label: 'Ping Same Room, Gateway, Switch & Server',
+        cmd: `ping 192.168.10.12
+ping 192.168.10.1
+ping 192.168.99.3
+ping 192.168.30.10`,
+        expectation: 'Shows "Reply from ..." with 0% loss (the very first packet may time out once for ARP).',
+      },
+      {
+        label: 'Test DNS Name Lookup & Open Website',
+        cmd: `nslookup library.local
+nslookup catalog.library.local`,
+        expectation: 'Resolves to 192.168.30.10. Then open http://library.local in Packet Tracer Web Browser.',
+      },
+    ],
+  },
+  {
+    id: 'switch-cli',
+    title: '2. Switch Verification Commands',
+    description: 'Run on any Cisco 2960 switch to verify VLANs, trunks, and management IP.',
+    commands: [
+      {
+        label: 'See all VLANs on the switch',
+        cmd: 'show vlan brief',
+        expectation: 'Lists VLANs 10, 20, 30, 40, and 99 as "active".',
+      },
+      {
+        label: 'Check trunk links between switches and routers',
+        cmd: 'show interfaces trunk',
+        expectation: 'Shows status "trunking" and encapsulation "802.1q".',
+      },
+      {
+        label: 'Confirm switch Management IP is up',
+        cmd: 'show ip interface brief',
+        expectation: 'Vlan99 shows 192.168.99.x with Status "up" and Protocol "up".',
+      },
+    ],
+  },
+  {
+    id: 'router-cli',
+    title: '3. Router Verification Commands',
+    description: 'Run on CPL-RTR01 and CPL-RTR02 to confirm gateways and static routes.',
+    commands: [
+      {
+        label: 'Check all router IP addresses are active',
+        cmd: 'show ip interface brief',
+        expectation: 'Shows every gateway IP (.10.1, .20.1, .99.1, .30.1, .40.1) and .100.1/.100.2 as up/up.',
+      },
+      {
+        label: 'Check connected & static routes',
+        cmd: 'show ip route',
+        expectation: 'Shows "C" for local VLANs and "S" for static routes to the other router.',
+      },
+      {
+        label: 'Ping across the router-to-router link',
+        cmd: `ping 192.168.100.2
+ping 192.168.30.10`,
+        expectation: 'Shows "!!!!!" (100% success rate).',
+      },
+    ],
+  },
+];
+
+export const VERIFICATION_CHECKLIST = [
+  { id: 'chk-vlans', label: 'All 5 VLANs (10, 20, 30, 40, 99) created and active on switches' },
+  { id: 'chk-trunks', label: 'Trunk links active between routers, Core Switch, and room switches' },
+  { id: 'chk-static-ip', label: 'Fixed IP, Mask, Gateway & DNS (192.168.30.10) set on all 16 PCs' },
+  { id: 'chk-intra', label: 'PCs in the same department ping each other successfully' },
+  { id: 'chk-inter-same', label: 'PCs ping their switch management IP (192.168.99.2 – .6)' },
+  { id: 'chk-cross-rtr', label: 'Admin PC01 pings Reading PC01 and CPL-MAIN-SERVER across both routers' },
+  { id: 'chk-dns-http', label: 'http://library.local opens in the PC Web Browser' },
+  { id: 'chk-ssh', label: 'SSH login works from a PC to switches and routers' },
+];
+
+export const SSH_CONCEPTS = [
+  {
+    step: '1. Give Device a Name & Domain',
+    command: 'hostname + ip domain-name library.local',
+    simpleMeaning:
+      'Before Cisco IOS can create encryption keys, the device needs both a hostname and a domain name to label the key.',
+  },
+  {
+    step: '2. Create an Admin Login',
+    command: 'username admin privilege 15 secret ...',
+    simpleMeaning:
+      'Creates a personal encrypted username and full-control password instead of using a plain shared password.',
+  },
+  {
+    step: '3. Generate Encryption Keys',
+    command: 'crypto key generate rsa (1024 bits)',
+    simpleMeaning:
+      'Builds the mathematical lock-and-key pair that scrambles every character you type so nobody can spy on your session.',
+  },
+  {
+    step: '4. Allow Only SSH on Remote Lines',
+    command: 'ip ssh version 2 + transport input ssh',
+    simpleMeaning:
+      'Blocks old unencrypted Telnet logins and tells the virtual terminal lines (VTY) to accept secure SSH v2 connections only.',
+  },
+];
+
+export const SSH_GUIDE = {
+  routerSsh: {
+    title: 'Router SSHv2 Setup (CPL-RTR01 / CPL-RTR02)',
+    note: 'Run on each router (replace hostname with CPL-RTR01 or CPL-RTR02).',
+    commands: `enable
+configure terminal
+hostname CPL-RTR01
+ip domain-name library.local
+
+! Admin account and enable password
+enable secret LibAdmin@2026
+username admin privilege 15 secret LibAdmin@2026
+
+! Generate 1024-bit RSA encryption keys
+crypto key generate rsa
+! When asked for modulus size, type: 1024
+
+! Turn on SSH version 2 and lock VTY remote lines
+ip ssh version 2
+line vty 0 4
+ transport input ssh
+ login local
+exit
+
+end
+copy running-config startup-config`,
+  },
+  switchSsh: {
+    title: 'Switch SSHv2 Setup (All 5 Switches)',
+    note: 'Make sure the switch has its VLAN 99 IP and ip default-gateway 192.168.99.1 set first.',
+    commands: `enable
+configure terminal
+hostname CPL-CORE-SW01
+ip domain-name library.local
+
+! Admin account and enable password
+enable secret LibAdmin@2026
+username admin privilege 15 secret LibAdmin@2026
+
+! Generate 1024-bit RSA encryption keys
+crypto key generate rsa
+! When asked for modulus size, type: 1024
+
+! Turn on SSH version 2 and lock VTY remote lines
+ip ssh version 2
+line vty 0 15
+ transport input ssh
+ login local
+exit
+
+end
+copy running-config startup-config`,
+  },
+  clientTest: {
+    title: 'Connect via SSH From Any Library PC',
+    commands: `# Connect to Core Switch
+ssh -l admin 192.168.99.2
+
+# Connect to Admin Switch
+ssh -l admin 192.168.99.3
+
+# Connect to CPL-RTR01
+ssh -l admin 192.168.10.1
+
+# Connect to CPL-RTR02
+ssh -l admin 192.168.30.1`,
+    tips: [
+      'In Packet Tracer PC Command Prompt, always use "ssh -l admin <ip>" (not "ssh admin@<ip>").',
+      'If connection fails, run "show ip ssh" on the router or switch to confirm SSH version 2.0 is enabled.',
+      'When connecting to a switch from another VLAN, verify "ip default-gateway 192.168.99.1" is saved on the switch.',
+    ],
+  },
+};

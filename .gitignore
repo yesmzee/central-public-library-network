@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output (Vercel runs `npm run build` automatically)
+dist/
+
+# Local environment & Vercel metadata
+.env
+.env.*
+.vercel/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

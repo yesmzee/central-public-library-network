@@ -14,7 +14,7 @@ import Part7WirelessSection from './components/Part7WirelessSection';
 import Part8FutureSection from './components/Part8FutureSection';
 
 export default function App() {
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
     const root = document.documentElement;

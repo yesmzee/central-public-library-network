@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { build as esbuild } from 'esbuild';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const entryHtmlPath = path.resolve(__dirname, 'app.html');
@@ -36,17 +35,26 @@ function devEntryHtmlPlugin() {
   };
 }
 
-function standaloneHtmlBuildPlugin() {
+function distIndexAndStandalonePlugin() {
   return {
-    name: 'cpln-standalone-html-build',
+    name: 'cpln-dist-index-and-standalone',
     apply: 'build',
     async closeBundle() {
       const builtAppHtml = path.join(distDir, 'app.html');
       const distIndexHtml = path.join(distDir, 'index.html');
       if (fs.existsSync(builtAppHtml)) {
+        if (fs.existsSync(distIndexHtml)) {
+          fs.unlinkSync(distIndexHtml);
+        }
         fs.renameSync(builtAppHtml, distIndexHtml);
       }
 
+      // Skip standalone single-file generation in CI/Vercel so cloud builds stay pure Vite dist/
+      if (process.env.VERCEL || process.env.CI) {
+        return;
+      }
+
+      const { build: esbuild } = await import('esbuild');
       const assetsDir = path.join(distDir, 'assets');
       const cssFile = fs
         .readdirSync(assetsDir)
@@ -100,7 +108,7 @@ function standaloneHtmlBuildPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), devEntryHtmlPlugin(), standaloneHtmlBuildPlugin()],
+  plugins: [react(), tailwindcss(), devEntryHtmlPlugin(), distIndexAndStandalonePlugin()],
   build: {
     assetsInlineLimit: 0,
     rollupOptions: {

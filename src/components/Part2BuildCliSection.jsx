@@ -46,19 +46,19 @@ export default function Part2BuildCliSection() {
       className="border-t-2 border-slate-300 bg-[#e6ecf4] py-14 sm:py-18 dark:border-slate-800 dark:bg-[#090e1a]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Part 2 Banner Header */}
+        {/* Packet Tracer Implementation Appendix Header */}
         <div className="relative mb-10 overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] p-6 text-white shadow-lg sm:p-8">
           <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-teal-300">
-              Part 2 • Step-by-Step Lab Guide
+              Implementation Guide • Cisco Packet Tracer Lab
             </span>
             <h2 className="font-heading mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Cisco Packet Tracer Build, Commands &amp; Lab Guide
+              Cisco Packet Tracer Build, Commands, Verification &amp; SSH Setup
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              A clear, easy-to-follow guide to identify every device in the library network, connect
-              cables, apply IP addresses and Cisco IOS commands, test connectivity, and set up SSH.
+              Practical hands-on appendix to build all 24 devices in Cisco Packet Tracer, configure
+              IPs and VLANs, test device-to-switch reachability, and enable encrypted SSHv2.
             </p>
           </div>
         </div>

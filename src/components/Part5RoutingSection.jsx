@@ -1,39 +1,39 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowLeftRight,
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Gauge,
+  Globe,
   Pause,
   Play,
   RotateCcw,
   Route,
+  Router,
+  SearchCheck,
+  Server,
+  Shield,
 } from 'lucide-react';
-import { PACKET_SCENARIOS, SIMULATOR_EDGES, SIMULATOR_NODES } from '../data/networkData';
+import {
+  PACKET_SCENARIOS,
+  ROUTER_POINT_TO_POINT,
+  SERVER_SERVICES,
+  SIMULATOR_EDGES,
+  SIMULATOR_NODES,
+} from '../data/networkData';
 
 function getNodeColors(kind, isCurrent, isVisited) {
-  if (isCurrent) {
-    return {
-      fill: '#0284c7',
-      stroke: '#38bdf8',
-      text: '#ffffff',
-    };
-  }
-  if (isVisited) {
-    return {
-      fill: '#0f766e',
-      stroke: '#2dd4bf',
-      text: '#ffffff',
-    };
-  }
+  if (isCurrent) return { fill: '#0284c7', stroke: '#38bdf8', text: '#ffffff' };
+  if (isVisited) return { fill: '#0f766e', stroke: '#2dd4bf', text: '#ffffff' };
   if (kind === 'router') return { fill: '#1e293b', stroke: '#38bdf8', text: '#e2e8f0' };
   if (kind === 'switch') return { fill: '#172554', stroke: '#60a5fa', text: '#e2e8f0' };
   if (kind === 'server') return { fill: '#312e81', stroke: '#818cf8', text: '#e2e8f0' };
   return { fill: '#111827', stroke: '#475569', text: '#cbd5e1' };
 }
 
-export default function PacketFlowSimulator() {
+export default function Part5RoutingSection() {
   const [scenarioId, setScenarioId] = useState(PACKET_SCENARIOS[0].id);
   const [activeHop, setActiveHop] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -64,9 +64,7 @@ export default function PacketFlowSimulator() {
   };
 
   const handlePlayToggle = () => {
-    if (!isPlaying && activeHop >= hops.length - 1) {
-      setActiveHop(0);
-    }
+    if (!isPlaying && activeHop >= hops.length - 1) setActiveHop(0);
     setIsPlaying((prev) => !prev);
   };
 
@@ -80,43 +78,232 @@ export default function PacketFlowSimulator() {
 
   const visitedNodeIds = new Set(hops.slice(0, activeHop).map((h) => h.nodeId));
   const currentNodeId = currentHop.nodeId;
-  const currentNodeCoords = SIMULATOR_NODES[currentNodeId] || { x: 380, y: 158 };
+  const currentNodeCoords = SIMULATOR_NODES[currentNodeId] || { x: 380, y: 152 };
 
   return (
     <section
-      id="packet-flow"
-      className="border-t border-slate-300/80 py-14 sm:py-18 dark:border-slate-800"
+      id="part-5"
+      className="border-t border-slate-300/80 py-14 sm:py-16 dark:border-slate-800"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Unified Dark-Grid Section Banner */}
+        {/* Section Banner */}
         <div className="relative mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] p-6 text-white shadow-lg sm:p-7">
           <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-amber-300">
-              Part 1 • Section 5 • Live Animated Simulator
+            <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-teal-300">
+              Part 5 • Network Planning &amp; Routing Mechanism
             </span>
             <h2 className="font-heading mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Interactive Packet Flow Simulator
+              Routing Mechanism, Static Routes &amp; Live Packet Flow Simulator
             </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Pick one of the four library traffic scenarios below and watch the glowing packet
-              travel live across the network map.
+            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Explains how Router-on-a-Stick gateways and static routes connect all 5 VLANs and the
+              Central Server, followed by an interactive live packet simulator.
             </p>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md dark:border-slate-700/80 dark:bg-[#111827]">
-          {/* Spacious 2x2 Scenario Selector Panel */}
+        {/* Routers & Central Server Cards */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {/* Routing Mechanism Card */}
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md dark:border-slate-700/80 dark:bg-[#111827]">
+            <div className="h-1 w-full bg-sky-500" />
+            <div className="relative flex items-center justify-between overflow-hidden border-b border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] px-6 py-4 text-white">
+              <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div className="relative flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 text-sky-300">
+                  <Router className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg font-bold">
+                    Router-on-a-Stick &amp; Static Routing
+                  </h3>
+                  <p className="text-xs text-sky-200">
+                    Two Cisco 2911 routers linked via {ROUTER_POINT_TO_POINT.subnet}
+                  </p>
+                </div>
+              </div>
+              <span className="relative rounded-lg border border-sky-400/30 bg-sky-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-sky-300">
+                Static Routes
+              </span>
+            </div>
+
+            <div className="flex-1 p-6">
+              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                Same-VLAN communication stays inside the local switch. When traffic crosses
+                between different VLANs, <strong>Router-on-a-Stick</strong> subinterfaces route
+                between local VLANs, while <strong>static routes</strong> forward packets across the
+                direct link between <code className="font-mono font-bold">CPL-RTR01</code> and{' '}
+                <code className="font-mono font-bold">CPL-RTR02</code>.
+              </p>
+
+              <div className="relative mt-5 overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1324] p-4 text-white">
+                <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+                <div className="relative grid grid-cols-1 items-center gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl border border-sky-500/40 bg-slate-900/90 p-3 text-center">
+                    <p className="font-mono text-xs font-bold text-sky-300">CPL-RTR01</p>
+                    <p className="mt-1 font-mono text-[11px] text-white">192.168.100.1</p>
+                    <p className="mt-1.5 text-[11px] text-slate-300">VLAN 10, 20, 99</p>
+                  </div>
+                  <div className="flex flex-col items-center justify-center gap-1 text-center">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-teal-300 ring-1 ring-teal-500/40">
+                      <ArrowLeftRight className="h-3 w-3" />
+                      /30 Link
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-400">
+                      {ROUTER_POINT_TO_POINT.subnet}
+                    </span>
+                  </div>
+                  <div className="rounded-xl border border-teal-500/40 bg-slate-900/90 p-3 text-center">
+                    <p className="font-mono text-xs font-bold text-teal-300">CPL-RTR02</p>
+                    <p className="mt-1 font-mono text-[11px] text-white">192.168.100.2</p>
+                    <p className="mt-1.5 text-[11px] text-slate-300">VLAN 30, 40</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {ROUTER_POINT_TO_POINT.endpoints.map((rtr) => (
+                  <div
+                    key={rtr.device}
+                    className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-[#162032]"
+                  >
+                    <p className="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                      {rtr.device} Static Routes:
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-600 dark:text-slate-400">
+                      Direct: {rtr.ownedVlans}
+                    </p>
+                    <ul className="mt-2 space-y-1 border-t border-slate-200 pt-2 font-mono text-[11px] text-slate-800 dark:border-slate-700 dark:text-sky-300">
+                      {rtr.staticRoutes.map((route) => (
+                        <li key={route}>→ {route}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* Central Server Card */}
+          <article className="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md dark:border-slate-700/80 dark:bg-[#111827]">
+            <div className="h-1 w-full bg-indigo-500" />
+            <div className="relative flex items-center justify-between overflow-hidden border-b border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] px-6 py-4 text-white">
+              <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div className="relative flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 text-indigo-300">
+                  <Server className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg font-bold">
+                    Central Server ({SERVER_SERVICES.hostname})
+                  </h3>
+                  <p className="text-xs text-indigo-200">{SERVER_SERVICES.department}</p>
+                </div>
+              </div>
+              <span className="relative rounded-lg border border-indigo-400/30 bg-indigo-500/15 px-2.5 py-1 font-mono text-xs font-bold text-indigo-300">
+                {SERVER_SERVICES.ip}
+              </span>
+            </div>
+
+            <div className="flex-1 p-6">
+              <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                Because routing reaches every subnet, all 16 computers query{' '}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-bold text-slate-900 dark:bg-slate-800 dark:text-indigo-300">
+                  192.168.30.10
+                </code>{' '}
+                for both DNS name resolution and the Central Public Library web portal.
+              </p>
+
+              <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#162032]">
+                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">IP Address</dt>
+                  <dd className="mt-0.5 font-mono text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                    {SERVER_SERVICES.ip}
+                  </dd>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#162032]">
+                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Mask</dt>
+                  <dd className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+                    {SERVER_SERVICES.mask}
+                  </dd>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#162032]">
+                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Gateway</dt>
+                  <dd className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+                    {SERVER_SERVICES.gateway}
+                  </dd>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-[#162032]">
+                  <dt className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">DNS</dt>
+                  <dd className="mt-0.5 font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+                    {SERVER_SERVICES.dns}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 space-y-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#162032]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+                      <Globe className="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                      Website Service (HTTP)
+                    </span>
+                    <span className="rounded-full border border-emerald-300 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      {SERVER_SERVICES.http.status}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                    {SERVER_SERVICES.http.role}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#162032]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+                      <SearchCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                      Name Lookup Service (DNS)
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+                      <Shield className="h-3.5 w-3.5 text-indigo-500" />
+                      2 Domain Names
+                    </span>
+                  </div>
+                  <div className="mt-2.5 space-y-1.5">
+                    {SERVER_SERVICES.dnsRecords.map((rec) => (
+                      <div
+                        key={rec.name}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs dark:border-slate-700 dark:bg-[#111827]"
+                      >
+                        <span className="font-bold text-slate-900 dark:text-white">{rec.name}</span>
+                        <span className="font-semibold text-indigo-700 dark:text-indigo-300">
+                          → {rec.address}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        {/* Live Animated SVG Packet Flow Simulator */}
+        <div
+          id="packet-flow"
+          className="mt-10 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-md dark:border-slate-700/80 dark:bg-[#111827]"
+        >
           <div className="relative overflow-hidden border-b border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] p-5 sm:p-6">
             <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="relative">
               <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-bold tracking-wider text-sky-300 uppercase">
-                    Step 1 — Choose a Library Traffic Scenario
+                    Interactive Packet Flow Simulator — Choose a Library Traffic Scenario
                   </p>
                   <p className="mt-0.5 text-xs text-slate-300">
-                    Click any card below to load that route onto the live network map.
+                    Click any scenario card below to trace the live packet path across switches and
+                    routers.
                   </p>
                 </div>
                 <span className="rounded-lg border border-slate-700 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] font-semibold text-teal-300">
@@ -142,9 +329,7 @@ export default function PacketFlowSimulator() {
                         <div className="flex items-center gap-2">
                           <span
                             className={`rounded-md px-2 py-0.5 font-mono text-[11px] font-bold ${
-                              selected
-                                ? 'bg-sky-500 text-white'
-                                : 'bg-slate-800 text-slate-300'
+                              selected ? 'bg-sky-500 text-white' : 'bg-slate-800 text-slate-300'
                             }`}
                           >
                             {item.badge}
@@ -182,7 +367,6 @@ export default function PacketFlowSimulator() {
           </div>
 
           <div className="p-5 sm:p-6">
-            {/* Control Strip */}
             <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -255,7 +439,6 @@ export default function PacketFlowSimulator() {
               </div>
             </div>
 
-            {/* Live SVG Animated Topology Canvas + Step Inspector */}
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1324] p-3.5 shadow-inner lg:col-span-7">
                 <div className="mb-2 flex items-center justify-between px-2 text-[11px] font-semibold text-slate-400">

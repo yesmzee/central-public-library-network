@@ -5,84 +5,75 @@ const HIGHLIGHT_ICONS = [Building2, BookOpen, Users, Layers];
 
 export default function Part1OrgSection() {
   return (
-    <section id="part-1" className="py-12 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Banner */}
-        <div className="relative mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] p-6 text-white shadow-lg sm:p-7">
-          <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-500/15 px-3 py-1 text-xs font-semibold tracking-wide text-teal-300">
-              Part 1 • Organization Analysis
-            </span>
-            <h2 className="font-heading mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Organization Profile, Users, Departments &amp; Requirements
-            </h2>
-            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Selected Organization: <strong className="text-white">{PART1_ORG_ANALYSIS.organization}</strong>.{' '}
-              {PART1_ORG_ANALYSIS.natureOfBusiness}
-            </p>
-          </div>
+    <section id="part-1" className="py-10 sm:py-12">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Clean Section Heading */}
+        <div className="mb-6">
+          <span className="inline-block rounded-full bg-teal-100 px-3 py-1 text-xs font-bold text-teal-800 dark:bg-teal-950/60 dark:text-teal-300">
+            Part 1 • Organization Analysis
+          </span>
+          <h2 className="font-heading mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            About the Central Public Library
+          </h2>
+          <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            <strong>In simple words:</strong> This library has 4 departments and 16 user computers
+            (24 total devices) that need private department lanes plus shared access to one main
+            library server.
+          </p>
         </div>
 
-        {/* 4 Summary Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PART1_ORG_ANALYSIS.highlights.map((item, idx) => {
-            const Icon = HIGHLIGHT_ICONS[idx] || Building2;
-            return (
-              <article
-                key={item.label}
-                className="flex flex-col overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-sky-500/60 hover:shadow-md dark:border-slate-700/80 dark:bg-[#111827]"
-              >
-                <div className="h-1 w-full bg-gradient-to-r from-sky-500 to-teal-500" />
-                <div className="relative flex items-center justify-between gap-2 overflow-hidden border-b border-slate-800 bg-[#0B1324] bg-gradient-to-br from-[#0B1324] via-[#101B33] to-[#0D2137] px-4 py-3 text-white">
-                  <div className="bg-tech-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-                  <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700 bg-slate-900/90 text-sky-400">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="relative rounded-md border border-sky-400/30 bg-sky-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-sky-300">
-                    {item.tag}
-                  </span>
-                </div>
-                <div className="flex-1 p-5">
-                  <p className="text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                    {item.label}
-                  </p>
-                  <h3 className="font-heading mt-1 text-base font-bold text-slate-900 dark:text-white">
-                    {item.value}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                    {item.detail}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Network Requirements Strip */}
-        <div className="mt-6 overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm dark:border-slate-700/80 dark:bg-[#111827]">
-          <div className="border-b border-slate-200 bg-slate-100 px-5 py-3.5 dark:border-slate-800 dark:bg-[#162032]">
-            <h3 className="font-heading text-base font-bold text-slate-900 dark:text-white">
-              Core Network Requirements for the Library
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left 7 Columns: 1. Key Facts */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-[#111827]">
+            <h3 className="font-heading border-b border-slate-200 pb-3 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-white">
+              1. Organization Facts
             </h3>
+            <div className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+              {PART1_ORG_ANALYSIS.highlights.map((item, idx) => {
+                const Icon = HIGHLIGHT_ICONS[idx] || Building2;
+                return (
+                  <div key={item.label} className="flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-teal-700 dark:bg-[#162032] dark:text-sky-400">
+                      <Icon className="h-4.5 w-4.5" />
+                    </span>
+                    <div>
+                      <span className="text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                        {item.label}
+                      </span>
+                      <p className="font-heading text-sm font-bold text-slate-900 dark:text-white">
+                        {item.value}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-          <div className="grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 lg:grid-cols-5">
-            {PART1_ORG_ANALYSIS.requirements.map((req) => (
-              <div
-                key={req.title}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#162032]"
-              >
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
-                  <h4 className="font-heading text-sm font-bold text-slate-900 dark:text-white">
-                    {req.title}
-                  </h4>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                  {req.description}
-                </p>
-              </div>
-            ))}
+
+          {/* Right 5 Columns: 2. Network Requirements */}
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-[#111827]">
+            <h3 className="font-heading border-b border-slate-200 pb-3 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-white">
+              2. What the Network Must Do
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {PART1_ORG_ANALYSIS.requirements.map((req) => (
+                <li
+                  key={req.title}
+                  className="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-[#162032]"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" />
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 dark:text-white">{req.title}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                      {req.description}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

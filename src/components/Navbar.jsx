@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { id: 'part-6', label: '6. Security', group: 'report' },
   { id: 'part-7', label: '7. Wireless', group: 'report' },
   { id: 'part-8', label: '8. Future', group: 'report' },
-  { id: 'pt-build', label: 'PT Lab', group: 'lab' },
+  { id: 'pt-lab', label: 'PT Lab', group: 'lab' },
 ];
 
 export default function Navbar({ theme, onToggleTheme }) {
@@ -165,34 +165,13 @@ export default function Navbar({ theme, onToggleTheme }) {
               <p className="mb-1.5 text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                 Implementation &amp; Commands
               </p>
-              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-1.5">
                 <a
-                  href="#pt-build"
+                  href="#pt-lab"
                   onClick={() => setMobileOpen(false)}
                   className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:bg-[#162032] dark:text-slate-200"
                 >
-                  PT Build &amp; CLI
-                </a>
-                <a
-                  href="#pt-commands"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:bg-[#162032] dark:text-slate-200"
-                >
-                  Commands
-                </a>
-                <a
-                  href="#verification"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:bg-[#162032] dark:text-slate-200"
-                >
-                  Verification
-                </a>
-                <a
-                  href="#ssh-guide"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 dark:border-slate-800 dark:bg-[#162032] dark:text-slate-200"
-                >
-                  SSH Setup
+                  Open Packet Tracer Lab Guide
                 </a>
               </div>
             </div>

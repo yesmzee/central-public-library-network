@@ -67,7 +67,7 @@ export default function HeroSection() {
                     <ArrowDownRight className="h-4 w-4" />
                   </a>
                   <a
-                    href="#part-5"
+                    href="#packet-flow"
                     className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-800/80 px-4 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-slate-800"
                   >
                     <Network className="h-4 w-4 text-sky-400" />

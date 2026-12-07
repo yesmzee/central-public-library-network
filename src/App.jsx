@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Footer from './components/Footer';
+import GlobalTrafficBackground from './components/GlobalTrafficBackground';
 import HeroSection from './components/HeroSection';
 import Navbar from './components/Navbar';
 import PacketTracerLabSection from './components/PacketTracerLabSection';
@@ -29,21 +30,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] text-[#0F172A] transition-colors duration-200 dark:bg-[#0B1120] dark:text-[#E2E8F0]">
-      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
-      <main>
-        <HeroSection />
-        <Part1OrgSection />
-        <Part2DesignSection />
-        <Part3OsiTcpSection />
-        <Part4SubnettingSection />
-        <Part5RoutingSection />
-        <Part6SecuritySection />
-        <Part7WirelessSection />
-        <Part8FutureSection />
-        <PacketTracerLabSection />
-      </main>
-      <Footer />
+    <div className="relative min-h-screen bg-[#F1F5F9] text-[#0F172A] transition-colors duration-200 dark:bg-[#0B1120] dark:text-[#E2E8F0]">
+      <GlobalTrafficBackground theme={theme} />
+      <div className="relative z-10">
+        <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
+        <main>
+          <HeroSection />
+          <Part1OrgSection />
+          <Part2DesignSection />
+          <Part3OsiTcpSection />
+          <Part4SubnettingSection />
+          <Part5RoutingSection />
+          <Part6SecuritySection />
+          <Part7WirelessSection />
+          <Part8FutureSection />
+          <PacketTracerLabSection />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

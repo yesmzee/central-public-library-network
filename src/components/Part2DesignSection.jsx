@@ -15,6 +15,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import topologyDiagram from '../assets/CPLN.png';
+import LivePacketSimulator from './LivePacketSimulator';
 import { PART2_HARDWARE_SUMMARY, TOPOLOGY_COMPARISON } from '../data/networkData';
 
 const HARDWARE_ICONS = {
@@ -79,7 +80,7 @@ export default function Part2DesignSection() {
         </div>
 
         {/* Clean Tabbed Card Container */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/92 shadow-xs backdrop-blur-[2px] dark:border-slate-800 dark:bg-[#111827]/88">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-5 py-3.5 dark:border-slate-800 dark:bg-[#162032]">
             <div className="flex flex-wrap gap-2" role="tablist">
               {TABS.map((tab) => (
@@ -216,6 +217,9 @@ export default function Part2DesignSection() {
             )}
           </div>
         </div>
+
+        {/* Live Packet Flow Simulator Directly Under Part 2 */}
+        <LivePacketSimulator />
       </div>
 
       {/* Lightbox Modal */}

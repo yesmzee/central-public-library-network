@@ -24,7 +24,7 @@ export default function Part1OrgSection() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left 7 Columns: 1. Key Facts */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 shadow-xs backdrop-blur-[2px] lg:col-span-7 dark:border-slate-800 dark:bg-[#111827]/88">
             <h3 className="font-heading border-b border-slate-200 pb-3 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-white">
               1. Organization Facts
             </h3>
@@ -54,7 +54,7 @@ export default function Part1OrgSection() {
           </div>
 
           {/* Right 5 Columns: 2. Network Requirements */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="rounded-2xl border border-slate-200/90 bg-white/92 p-6 shadow-xs backdrop-blur-[2px] lg:col-span-5 dark:border-slate-800 dark:bg-[#111827]/88">
             <h3 className="font-heading border-b border-slate-200 pb-3 text-base font-bold text-slate-900 dark:border-slate-800 dark:text-white">
               2. What the Network Must Do
             </h3>

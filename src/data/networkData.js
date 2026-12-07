@@ -6,7 +6,7 @@ export const ASSIGNMENT_META = {
     'A complete departmental enterprise network solution for 16 end-user workstations (24 total devices) designed, segmented, and simulated in Cisco Packet Tracer.',
   submittedTo: 'Sir Asif Hussain',
   submittedBy: 'Zeeshan Ali',
-  program: 'BS AI-III (A & B)',
+  program: 'BS AI ( B ) - 3rd Sem',
   department: 'School of Computing & Emerging Technologies, KIU Gilgit',
   regNo: '2025-KIU-3074',
   software: 'Cisco Packet Tracer',
@@ -792,18 +792,18 @@ export const ALL_DEVICES = [
 ];
 
 export const SIMULATOR_NODES = {
-  rtr01: { id: 'rtr01', label: 'CPL-RTR01', sub: 'VLAN 10, 20, 99', x: 255, y: 58, kind: 'router' },
-  rtr02: { id: 'rtr02', label: 'CPL-RTR02', sub: 'VLAN 30, 40', x: 505, y: 58, kind: 'router' },
+  rtr01: { id: 'rtr01', label: 'CPL-RTR01', sub: 'VLAN 10, 20, 99', x: 250, y: 58, kind: 'router' },
+  rtr02: { id: 'rtr02', label: 'CPL-RTR02', sub: 'VLAN 30, 40', x: 510, y: 58, kind: 'router' },
   core: { id: 'core', label: 'CPL-CORE-SW01', sub: '192.168.99.2', x: 380, y: 152, kind: 'switch' },
-  adminSw: { id: 'adminSw', label: 'CPL-ADMIN-SW01', sub: 'VLAN 10', x: 110, y: 152, kind: 'switch' },
-  staffSw: { id: 'staffSw', label: 'CPL-STAFF-SW01', sub: 'VLAN 20', x: 268, y: 252, kind: 'switch' },
-  digitalSw: { id: 'digitalSw', label: 'CPL-DIGITAL-SW01', sub: 'VLAN 30', x: 522, y: 252, kind: 'switch' },
-  readingSw: { id: 'readingSw', label: 'CPL-READING-SW01', sub: 'VLAN 40', x: 650, y: 152, kind: 'switch' },
-  adminPc1: { id: 'adminPc1', label: 'ADMIN-PC01', sub: '192.168.10.11', x: 58, y: 282, kind: 'pc' },
-  adminPc2: { id: 'adminPc2', label: 'ADMIN-PC02', sub: '192.168.10.12', x: 156, y: 282, kind: 'pc' },
-  staffPc1: { id: 'staffPc1', label: 'STAFF-PC01', sub: '192.168.20.11', x: 268, y: 346, kind: 'pc' },
-  server: { id: 'server', label: 'MAIN-SERVER', sub: '192.168.30.10', x: 394, y: 252, kind: 'server' },
-  readingPc1: { id: 'readingPc1', label: 'READING-PC01', sub: '192.168.40.11', x: 650, y: 282, kind: 'pc' },
+  adminSw: { id: 'adminSw', label: 'CPL-ADMIN-SW01', sub: 'VLAN 10', x: 108, y: 152, kind: 'switch' },
+  staffSw: { id: 'staffSw', label: 'CPL-STAFF-SW01', sub: 'VLAN 20', x: 276, y: 252, kind: 'switch' },
+  digitalSw: { id: 'digitalSw', label: 'CPL-DIGITAL-SW01', sub: 'VLAN 30', x: 544, y: 252, kind: 'switch' },
+  readingSw: { id: 'readingSw', label: 'CPL-READING-SW01', sub: 'VLAN 40', x: 670, y: 152, kind: 'switch' },
+  adminPc1: { id: 'adminPc1', label: 'ADMIN-PC01', sub: '192.168.10.11', x: 56, y: 282, kind: 'pc' },
+  adminPc2: { id: 'adminPc2', label: 'ADMIN-PC02', sub: '192.168.10.12', x: 160, y: 346, kind: 'pc' },
+  staffPc1: { id: 'staffPc1', label: 'STAFF-PC01', sub: '192.168.20.11', x: 276, y: 346, kind: 'pc' },
+  server: { id: 'server', label: 'MAIN-SERVER', sub: '192.168.30.10', x: 410, y: 252, kind: 'server' },
+  readingPc1: { id: 'readingPc1', label: 'READING-PC01', sub: '192.168.40.11', x: 670, y: 282, kind: 'pc' },
 };
 
 export const SIMULATOR_EDGES = [
